@@ -1,63 +1,58 @@
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import PostCard from "./components/PostCard";
-import Sidebar from "./components/Sidebar";
-import Button from "./components/Button";
 
-function App() {
-  const jobs = [
-    {
-      id: 1,
-      title: "Frontend Developer",
-      description: "Build modern websites and applications.",
-      employer: "Tech Solutions Kenya",
-    },
-    {
-      id: 2,
-      title: "Data Analyst",
-      description: "Analyze data and generate useful insights.",
-      employer: "Data Africa",
-    },
-    {
-      id: 3,
-      title: "UI/UX Designer",
-      description: "Design beautiful and user-friendly interfaces.",
-      employer: "Creative Hub",
-    },
-  ];
+import {
+  Routes,
+  Route,
+  Link,
+  Outlet,
+} from "react-router-dom";
 
+import Home from "./Pages/Home.jsx";
+import Posts from "./Pages/Posts.jsx";
+import About from "./Pages/About.jsx";
+
+function Layout() {
   return (
-    <>
-      <Header />
+    <div>
+      <header>
+        <h1>KaziConnect</h1>
+
+        <nav>
+          <Link to="/">Home</Link>{" | "}
+          <Link to="/posts">Opportunities</Link>{" | "}
+          <Link to="/about">About</Link>
+        </nav>
+      </header>
 
       <main>
-        <h2>Welcome to KaziConnect</h2>
-
-        <p>
-          Discover opportunities, connect with employers,
-          and take the next step in your career.
-        </p>
-
-        <Sidebar />
-
-        {jobs.length > 0 ? (
-          jobs.map((job) => (
-            <PostCard
-              key={job.id}
-              title={job.title}
-              description={job.description}
-              employer={job.employer}
-            />
-          ))
-        ) : (
-          <p>No job opportunities available at the moment.</p>
-        )}
-
-        <Button />
+        <Outlet />
       </main>
 
-      <Footer />
-    </>
+      <footer>
+        <p>© 2026 KaziConnect. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+function NotFound() {
+  return (
+    <div>
+      <h1>404 - Page Not Found</h1>
+      <Link to="/">Return Home</Link>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="posts" element={<Posts />} />
+        <Route path="about" element={<About />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
 
