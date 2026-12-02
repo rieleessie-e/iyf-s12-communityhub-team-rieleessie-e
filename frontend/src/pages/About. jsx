@@ -1,0 +1,38 @@
+import { useState, useEffect } from "react";
+
+function About() {
+  const [seconds, setSeconds] = useState(0);
+  const [likes, setLikes] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSeconds((s) => s + 1);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div style={{ padding: "20px", maxWidth: "700px", margin: "auto" }}>
+      <h1>About CommunityHub</h1>
+      <p>CommunityHub is a place where people share posts, learn together, and help each other grow.</p>
+      <h2>What you can do here</h2>
+      <ul>
+        <li>See posts from the community</li>
+        <li>Open one post to read it fully</li>
+        <li>Create your own post</li>
+        <li>Learn about our team on this page</li>
+      </ul>
+      <h2>Our Team</h2>
+      <p>Built by Team Rieleessie for IYF S12 - Week 9.</p>
+      <p>Glory - About Page</p>
+      <p>You have been on this page for {seconds} seconds.</p>
+      <button onClick={() => setLikes(likes + 1)}>
+        Like our project ({likes})
+      </button>
+      <h2>Our Mission</h2>
+      <p>To build a simple, beautiful and friendly app using React, hooks, and teamwork.</p>
+    </div>
+  );
+}
+
+export default About;
