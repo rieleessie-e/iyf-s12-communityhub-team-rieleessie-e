@@ -1,4 +1,4 @@
-
+import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -6,19 +6,7 @@ import Home from "./pages/Home";
 import Posts from "./pages/Posts";
 import PostDetail from "./pages/PostDetail";
 import CreatePost from "./pages/CreatePost";
-import "./App.css";
-
-function About() {
-  return (
-    <main className="page-container">
-      <h1>About KaziConnect</h1>
-      <p>
-        KaziConnect brings people together to discover and share
-        community opportunities.
-      </p>
-    </main>
-  );
-}
+import About from "./pages/About";
 
 function App() {
   return (
