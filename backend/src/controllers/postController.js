@@ -56,8 +56,68 @@ const getPosts = async (req, res) => {
     });
   }
 };
+// Get single post by id
+const getPostById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const post = await prisma.post.findUnique({
+      where: { id: Number(id) },
+      include: {
+        author: {
+          select: { id: true, name: true }
+        }
+      }
+    });
+    if (!post) {
+      return res.status(404).json({ message: 'Post not found' });
+    }
+    res.status(200).json(post);
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to fetch post', error: error.message });
+  }
+};
 
-module.exports = {
+// Update post
+const updatePost = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { title, content } = req.body;
+    const existing = await prisma.post.findUnique({ where: { id: Number(id) } });
+    if (!existing) {
+      return res.status(404).json({ message: 'Post not found' });
+    }
+    const updated = await prisma.post.update({
+      where: { id: Number(id) },
+      data: { title, content }
+    });
+    res.status(200).json(updated);
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to update post', error: error.message });
+  }
+};
+
+// Delete post
+const deletePost = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const existing = await prisma.post.findUnique({ where: { id: Number(id) } });
+    if (!existing) {
+      return res.status(404).json({ message: 'Post not found' });
+    }
+    await prisma.post.delete({ where: { id: Number(id) } });
+    res.status(200).json({ message: 'Post deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to delete post', error: error.message });
+  }
+};
+
+
+  
+  
+  module.exports = {
   createPost,
-  getPosts
+  getPosts,
+  getPostById,
+  updatePost,
+  deletePost
 };
