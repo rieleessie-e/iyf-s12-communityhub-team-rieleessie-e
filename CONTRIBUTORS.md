@@ -8,3 +8,4 @@
 - Custom React hooks.
 - Frontend documentation.
 - Week 9 feature branch and pull request.
+- Week 11 SQLite exercise: users/posts tables, sample data, WHERE, ORDER BY, and INNER JOIN.
