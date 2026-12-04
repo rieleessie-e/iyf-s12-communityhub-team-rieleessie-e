@@ -6,8 +6,8 @@ import {
   Outlet,
 } from "react-router-dom";
 
-import Home from "./Pages/Home.jsx";
-import Posts from "./Pages/Posts.jsx";
+import Home from "./pages/Home.jsx";
+import Posts from "./pages/Posts.jsx";
 import About from "./Pages/About.jsx";
 
 function Layout() {

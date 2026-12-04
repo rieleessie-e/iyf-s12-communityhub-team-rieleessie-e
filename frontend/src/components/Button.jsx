@@ -1,11 +1,12 @@
-function Button() {
-  function handleClick() {
-    alert("welcome to kazi connect!");
-  }
-
+function Button({
+  children = "Get Started",
+  onClick,
+  type = "button",
+  disabled = false,
+}) {
   return (
-    <button onClick={handleClick}>
-      Get Started
+    <button type={type} onClick={onClick} disabled={disabled}>
+      {children}
     </button>
   );
 }
