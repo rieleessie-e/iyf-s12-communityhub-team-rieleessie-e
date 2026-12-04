@@ -41,3 +41,9 @@
 - Improved responsive frontend layout and navigation styling for different screen sizes.
 - Updated reusable Button and Card components.
 - Corrected frontend route imports for case-sensitive deployment.
+
+## 9Glory - Week 12
+
+- Added profile route to the frontend.
+- Created Profile page and linked it to navigation.
+- Committed and pushed work through feature/profile branch and pull request.
