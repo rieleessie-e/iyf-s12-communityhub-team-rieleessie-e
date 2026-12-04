@@ -19,6 +19,24 @@
 - Practiced objects, arrays, functions, average calculation and conditional grade classification.
 - Committed and pushed work through feature/9glory-week10-node-fundamentals branch and pull request.
 
+### Blessing Wambui — Week 11
+
+**Role:** Team Lead — Database and Environment Setup
+
+**Contributions:**
+- Set up and configured the MongoDB Atlas database.
+- Connected the Express backend to MongoDB using Mongoose.
+- Configured backend environment variables using dotenv.
+- Updated environment protection to prevent sensitive credentials from being committed to GitHub.
+- Created the User, Post and Comment database models.
+- Tested the backend server and verified the database connection through the API health endpoint.
+- Worked on integrating authentication functionality into the backend.
+
+**Responsibilities:**
+- Coordinate the team's backend integration.
+- Support database configuration and deployment preparation.
+- Review the shared frontend and responsive UI where necessary.
+
 ## Jean-ugine - Week 12
 - Improved responsive frontend layout and navigation styling for different screen sizes.
 - Updated reusable Button and Card components.
