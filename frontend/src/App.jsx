@@ -1,38 +1,58 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import Home from "./pages/Home";
-import Posts from "./pages/Posts";
-import PostDetail from "./pages/PostDetail";
-import CreatePost from "./pages/CreatePost";
-import "./App.css";
+import {
+  Routes,
+  Route,
+  Link,
+  Outlet,
+} from "react-router-dom";
 
-function About() {
+import Home from "./Pages/Home.jsx";
+import Posts from "./Pages/Posts.jsx";
+import About from "./Pages/About.jsx";
+
+function Layout() {
   return (
-    <main className="page-container">
-      <h1>About KaziConnect</h1>
-      <p>
-        KaziConnect brings people together to discover and share
-        community opportunities.
-      </p>
-    </main>
+    <div>
+      <header>
+        <h1>KaziConnect</h1>
+
+        <nav>
+          <Link to="/">Home</Link>{" | "}
+          <Link to="/posts">Opportunities</Link>{" | "}
+          <Link to="/about">About</Link>
+        </nav>
+      </header>
+
+      <main>
+        <Outlet />
+      </main>
+
+      <footer>
+        <p>© 2026 KaziConnect. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+function NotFound() {
+  return (
+    <div>
+      <h1>404 - Page Not Found</h1>
+      <Link to="/">Return Home</Link>
+    </div>
   );
 }
 
 function App() {
   return (
-    <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/posts" element={<Posts />} />
-        <Route path="/posts/:id" element={<PostDetail />} />
-        <Route path="/create-post" element={<CreatePost />} />
-        <Route path="/about" element={<About />} />
-      </Routes>
-      <Footer />
-    </BrowserRouter>
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="posts" element={<Posts />} />
+        <Route path="about" element={<About />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
 
