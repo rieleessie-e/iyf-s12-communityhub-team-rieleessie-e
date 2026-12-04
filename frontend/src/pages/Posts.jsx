@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import useFetch from "../hooks/useFetch";
+import useFetch from "../hooks/useFetch.js";
 
 function Posts() {
   const { data, loading, error } = useFetch("https://jsonplaceholder.typicode.com/posts");
