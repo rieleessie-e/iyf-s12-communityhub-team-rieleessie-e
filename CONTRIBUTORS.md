@@ -14,3 +14,7 @@
 - Completed and tested a personal Node.js fundamentals exercise in backend/exercises/Jean-ugine/hello.js.
 - Practiced objects, arrays, functions, average calculation and conditional grade classification.
 - Committed and pushed work through feature/eugine-week10-exercises.
+## Jean-ugine - Week 11 Backend
+- Added Mongoose User, Post, and Comment models with validation.
+- Added bcrypt/JWT authentication, protected routes, user profile endpoints, and post CRUD with ownership checks.
+- Added MongoDB connection configuration; Atlas connection and live integration tests are pending.
