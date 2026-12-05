@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![KaziConnect — Connect. Share. Grow.](Kazikonnect-banner.png)
+![KaziConnect — Connect. Share. Grow.](kazikonnect-banner.png)
 
 # KaziConnect
 ### Connect. Share. Grow.
