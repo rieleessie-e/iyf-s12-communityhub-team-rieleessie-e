@@ -115,3 +115,5 @@ KaziConnect aims to help people connect, share knowledge, discover opportunities
 
 </div>
 https://github.com/rieleessie-e/iyf-s12-communityhub-team-rieleessie-e/tree/main/backend
+
+https://github.com/rieleessie-e/iyf-s12-communityhub-team-rieleessie-e/tree/main/frontend
