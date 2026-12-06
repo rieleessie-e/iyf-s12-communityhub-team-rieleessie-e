@@ -8,7 +8,7 @@
 - Custom React hooks.
 - Frontend documentation.
 - Week 9 feature branch and pull request.
-## Jean-ugine — Week 10
+## Ezra — Week 10
 - Completed and tested a personal Node.js fundamentals exercise in backend/exercises/Jean-ugine/hello.js.
 - Practiced objects, arrays, functions, average calculation and conditional grade classification.
 - Committed and pushed work through feature/eugine-week10-exercises.
